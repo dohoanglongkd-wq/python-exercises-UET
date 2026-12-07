@@ -1,20 +1,34 @@
-for i in a:
-#     snt = True
+# def top_bot(d):
+#     print("*"*d)
 
-#     if i < 2:
-#         snt = False
-#     else:
-#         for j in range (2, int( i ** 0.5) + 1):
-#             if i % j == 0:
-#                 snt = False
-#                 break
+# def mid (d, r):
+#     for i in range (r-2):
+#         print("*" + " "*(d-2) + "*")
 
-#         if snt:
-#             count += 1
-#             snt_list.append(i)
-                
+# def main():
+#     d, r = map(int, input().split())
+#     top_bot(d)
+#     mid(d, r)
+#     top_bot(d)
 
-# if count == 0:
-#     print( "-")
-# else:
-#     print(max(snt_list))
+# main()
+# Not optimize when r = 2 or r = 1
+
+def draw(d,r):
+    for i in range (r):
+        if d == 1:
+            print("*")
+        elif d <= 0 or r <= 0:
+            print("d and r have to > 0")
+            break
+        elif i == 0 or i == r -1: #Check top or button
+            print("*" *d)
+        else:
+            print("*" + " " *(d-2) +"*" )
+
+def main():
+    d, r = map(int, input().split())
+    draw(d,r)
+
+main()
+
